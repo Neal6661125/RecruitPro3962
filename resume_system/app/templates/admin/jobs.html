@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}All Jobs{% endblock %}
+{% block page_title %}All Job Postings{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-body p-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr><th>Title</th><th>Recruiter</th><th>Applicants</th><th>Status</th><th>Posted</th></tr>
+                </thead>
+                <tbody>
+                {% for job in jobs %}
+                <tr>
+                    <td class="fw-semibold">{{ job.title }}</td>
+                    <td class="text-muted small">{{ job.recruiter.name }}</td>
+                    <td><span class="badge bg-primary rounded-pill">{{ job.applications|length }}</span></td>
+                    <td>
+                        {% if job.is_active %}
+                        <span class="badge bg-success">Active</span>
+                        {% else %}
+                        <span class="badge bg-secondary">Closed</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-muted small">{{ job.created_at.strftime('%b %d, %Y') }}</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

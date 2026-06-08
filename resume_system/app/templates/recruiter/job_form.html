@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Edit' if job else 'New' }} Job{% endblock %}
+{% block page_title %}{{ 'Edit Job' if job else 'Post New Job' }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Job Title *</label>
+                        <input type="text" name="title" class="form-control" required
+                               value="{{ job.title if job else '' }}" placeholder="e.g. Software Engineer">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Location</label>
+                        <input type="text" name="location" class="form-control"
+                               value="{{ job.location if job else '' }}" placeholder="e.g. New York, NY or Remote">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Job Description *</label>
+                        <textarea name="description" class="form-control" rows="5" required
+                                  placeholder="Describe the role, responsibilities, and requirements...">{{ job.description if job else '' }}</textarea>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold small">Required Skills (comma-separated) *</label>
+                        <input type="text" name="skills" class="form-control" required
+                               value="{{ job.skills if job else '' }}" placeholder="e.g. Python, Flask, MySQL, REST API">
+                        <div class="form-text">These skills will be used for automatic resume matching.</div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a href="{{ url_for('recruiter.dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary flex-grow-1">
+                            {{ 'Update Job' if job else 'Post Job' }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

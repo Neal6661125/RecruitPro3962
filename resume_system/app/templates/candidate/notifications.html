@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Notifications{% endblock %}
+{% block page_title %}Notifications{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-body p-4">
+        {% if notifications %}
+        <div class="list-group list-group-flush">
+        {% for n in notifications %}
+        <div class="list-group-item border-0 px-0 py-3 border-bottom">
+            <div class="d-flex gap-3 align-items-start">
+                <div style="width:40px;height:40px;background:#ede9fe;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <i class="bi bi-bell-fill" style="color:#5b21b6;"></i>
+                </div>
+                <div>
+                    <p class="mb-1 small">{{ n.message }}</p>
+                    <small class="text-muted">{{ n.date.strftime('%b %d, %Y at %H:%M') }}</small>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5 text-muted">
+            <i class="bi bi-bell-slash fs-1 d-block mb-2"></i>
+            No notifications yet.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

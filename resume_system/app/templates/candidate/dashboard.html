@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}Candidate Dashboard{% endblock %}
+{% block page_title %}My Dashboard{% endblock %}
+{% block content %}
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card" style="background:linear-gradient(135deg,#4f46e5,#818cf8);">
+            <div class="fs-2 fw-bold">{{ applications|length }}</div>
+            <div class="small opacity-75">Total Applications</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card" style="background:linear-gradient(135deg,#059669,#34d399);">
+            <div class="fs-2 fw-bold">{{ applications|selectattr('status','eq','Shortlisted')|list|length }}</div>
+            <div class="small opacity-75">Shortlisted</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card" style="background:linear-gradient(135deg,#d97706,#fbbf24);">
+            <div class="fs-2 fw-bold">{{ applications|selectattr('status','eq','Interview Scheduled')|list|length }}</div>
+            <div class="small opacity-75">Interviews Scheduled</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card" style="background:linear-gradient(135deg,#dc2626,#f87171);">
+            <div class="fs-2 fw-bold">{{ notif_count }}</div>
+            <div class="small opacity-75">New Notifications</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="fw-bold mb-0">My Applications</h6>
+            <a href="{{ url_for('candidate.jobs') }}" class="btn btn-primary btn-sm">
+                <i class="bi bi-search me-1"></i>Browse Jobs
+            </a>
+        </div>
+        {% if applications %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Applied Date</th>
+                        <th>Match Score</th>
+                        <th>Status</th>
+                        <th>Feedback</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for app in applications %}
+                <tr>
+                    <td class="fw-semibold">{{ app.job.title }}</td>
+                    <td class="text-muted small">{{ app.applied_date.strftime('%b %d, %Y') }}</td>
+                    <td style="min-width:120px">
+                        <div class="score-bar mb-1">
+                            <div class="score-fill" style="width:{{ app.match_score }}%"></div>
+                        </div>
+                        <small class="text-muted">{{ app.match_score }}%</small>
+                    </td>
+                    <td>
+                        <span class="badge rounded-pill badge-{{ app.status.replace(' ','') }}">
+                            {{ app.status }}
+                        </span>
+                    </td>
+                    <td class="text-muted small">{{ app.recruiter_feedback or '—' }}</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5 text-muted">
+            <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+            No applications yet. <a href="{{ url_for('candidate.jobs') }}">Browse jobs</a> to get started!
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Login - RecruitPro{% endblock %}
+{% block auth_content %}
+<div style="min-height:100vh;background:linear-gradient(135deg,#4f46e5,#818cf8);display:flex;align-items:center;justify-content:center;">
+    <div class="card p-4" style="width:420px;border-radius:16px;">
+        <div class="text-center mb-4">
+            <div style="width:60px;height:60px;background:#4f46e5;border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 15px;">
+                <i class="bi bi-briefcase-fill text-white fs-4"></i>
+            </div>
+            <h4 class="fw-bold">Welcome to RecruitPro</h4>
+            <p class="text-muted small">Sign in to your account</p>
+        </div>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}{% for cat, msg in messages %}
+        <div class="alert alert-{{ cat }} small">{{ msg }}</div>
+        {% endfor %}{% endif %}{% endwith %}
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label fw-semibold small">Email Address</label>
+                <input type="email" name="email" class="form-control" placeholder="you@example.com" required>
+            </div>
+            <div class="mb-4">
+                <label class="form-label fw-semibold small">Password</label>
+                <div class="input-group">
+                    <input type="password" name="password" id="password" class="form-control" placeholder="••••••••" required>
+                    <button type="button" class="btn btn-outline-secondary" onclick="togglePassword()" style="border-left:0;">
+                        <i class="bi bi-eye" id="eyeIcon"></i>
+                    </button>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Sign In</button>
+        </form>
+        <hr class="my-3">
+        <p class="text-center text-muted small mb-0">
+            Don't have an account? <a href="{{ url_for('auth.register') }}" class="text-primary fw-semibold">Register here</a>
+        </p>
+        <p class="text-center text-muted small mt-2">
+            <strong>Admin:</strong> admin@system.com / admin123
+        </p>
+    </div>
+</div>
+<script>
+function togglePassword() {
+    const input = document.getElementById('password');
+    const icon = document.getElementById('eyeIcon');
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'bi bi-eye-slash';
+    } else {
+        input.type = 'password';
+        icon.className = 'bi bi-eye';
+    }
+}
+</script>
+{% endblock %}
